@@ -77,6 +77,24 @@
   height: 100vh !important;
   height: 100dvh !important;
 }
+/* Tablet widths: keep the phone layout in a centred column instead of stretching it. */
+@media (min-width: 600px) and (max-width: 959px) {
+  .ds-root {
+    padding-left: max(0px, calc((100% - 600px) / 2)) !important;
+    padding-right: max(0px, calc((100% - 600px) / 2)) !important;
+    box-sizing: border-box;
+  }
+  .ds-root > div[style*="bottom: 0px"] {
+    padding-left: max(20px, calc((100% - 560px) / 2)) !important;
+    padding-right: max(20px, calc((100% - 560px) / 2)) !important;
+  }
+  .ds-root [aria-label="Safety Net"] {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+}
 @media (min-width: 960px) {
   .ds-root {
     height: auto !important;
