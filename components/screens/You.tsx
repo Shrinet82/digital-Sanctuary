@@ -11,8 +11,8 @@ import { signOut } from "@/app/auth/actions";
 var ROWS = [
   { title: "Your Safety Net", sub: "Signs, what's worked, your people", href: "SafetyNetBuild.dc.html", color: "#E9DFFD", icon: "M12 21 A9 9 0 1 0 12 3 A9 9 0 1 0 12 21 Z M12 15.6 A3.6 3.6 0 1 0 12 8.4 A3.6 3.6 0 1 0 12 15.6 Z M5.6 5.6 L9.4 9.4 M14.6 14.6 L18.4 18.4 M18.4 5.6 L14.6 9.4 M9.4 14.6 L5.6 18.4" },
   { title: "The Path", sub: "Day 4 of 14", href: "PathView.dc.html", color: "#FFEBAE", icon: "M4 20 C8 20 8 4 12 4 C16 4 16 20 20 20" },
-  { title: "The Vault", sub: "Off · opt in when you want it", href: "VaultConsent.dc.html", color: "#FFDBD6", icon: "M4 10 H20 V20 H4 Z M8 10 V7 A4 4 0 0 1 16 7 V10 M12 14 V16" },
-  { title: "Things to keep an eye on", sub: "Sleep, movement, medication…", href: "Factors.dc.html", color: "#CDF3EA", icon: "M3 18 L9 12 L13 15 L21 7" }
+  { title: "Getting real help", sub: "Who to see, what to bring, a printable summary", href: "/help", color: "#DCE7FB", icon: "M12 21 C12 21 5 14 5 9 A7 7 0 0 1 19 9 C19 14 12 21 12 21 Z M12 11 A2 2 0 1 0 12 7 A2 2 0 1 0 12 11 Z" },
+  { title: "The Vault", sub: "Off · opt in when you want it", href: "VaultConsent.dc.html", color: "#FFDBD6", icon: "M4 10 H20 V20 H4 Z M8 10 V7 A4 4 0 0 1 16 7 V10 M12 14 V16" }
 ];
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { pc: !!(props.data || {}).hasPasscode, p1: "", p2: "", status: "", dl: false, del: false, typed: "" }; }

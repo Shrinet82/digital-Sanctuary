@@ -35,6 +35,7 @@ export class DCLogic extends Component<any, any> {
     saveEntry({ id: this.entryId, kind, day: localDay(), data })
       .then((r) => {
         if (r.ok) this.entryId = r.id;
+        else if (r.error === "auth") notice("That worked for right now. To keep it, make a free account.", "/signup", "Make an account");
       })
       .catch(() => {});
   }
@@ -86,4 +87,37 @@ export function A({ href, children, ...rest }: any) {
       {children}
     </a>
   );
+}
+
+/** A small, dismissable note at the bottom of the screen. Plain DOM so any screen can call it. */
+export function notice(text: string, href?: string, linkText?: string) {
+  if (typeof document === "undefined") return;
+  document.getElementById("ds-notice")?.remove();
+  const el = document.createElement("div");
+  el.id = "ds-notice";
+  el.setAttribute("role", "status");
+  el.style.cssText =
+    "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;width:min(92vw,420px);box-sizing:border-box;" +
+    "display:flex;align-items:center;gap:10px;padding:12px 14px;background:#FFFDF8;border:2.5px solid #191323;border-radius:16px;" +
+    "box-shadow:4px 4px 0 #191323;font:500 14px/1.4 'Space Grotesk',system-ui,sans-serif;color:#191323";
+  const p = document.createElement("span");
+  p.style.flex = "1";
+  p.textContent = text;
+  el.appendChild(p);
+  if (href && linkText) {
+    const a = document.createElement("a");
+    a.href = href;
+    a.textContent = linkText;
+    a.style.cssText = "font-weight:700;color:#6D3FE0;white-space:nowrap";
+    el.appendChild(a);
+  }
+  const x = document.createElement("button");
+  x.type = "button";
+  x.setAttribute("aria-label", "Dismiss");
+  x.textContent = "×";
+  x.style.cssText = "border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#191323;padding:0 4px";
+  x.onclick = () => el.remove();
+  el.appendChild(x);
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 9000);
 }

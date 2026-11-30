@@ -151,3 +151,12 @@
     box-sizing: border-box;
   }
 }
+
+/* Printable pages: drop the chrome, keep the content on plain paper. */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .ds-root { height: auto !important; overflow: visible !important; background: #fff !important; }
+  .ds-root > main { overflow: visible !important; }
+  .ds-root section { box-shadow: none !important; break-inside: avoid; }
+}

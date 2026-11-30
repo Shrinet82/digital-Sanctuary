@@ -10,6 +10,7 @@ export const TOOL_SCREENS: Record<string, string> = {
   PriorityLens: "priority-lens",
   TimeContainer: "time-container",
   FocusSetup: "focus-setup",
+  BodyDouble: "body-double",
   SmallAction: "one-small-action",
   ValuesAction: "values-to-action",
   BeforeAfter: "before-after",
@@ -43,7 +44,6 @@ const PAGES: Record<string, string> = {
   PathView: "/path",
   PasscodeLock: "/passcode",
   VaultConsent: "/vault",
-  Factors: "/factors",
 };
 
 /** "GroundSettle.dc.html" -> "/toolkit/ground-and-settle"; anything else is returned as-is. */

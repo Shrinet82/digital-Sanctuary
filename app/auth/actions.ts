@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -53,6 +54,8 @@ export async function signUp(
     password,
     options: {
       data: displayName ? { display_name: displayName } : undefined,
+      // the confirmation link comes back to the site the person signed up on
+      emailRedirectTo: `${headers().get("origin") ?? "https://digital-sanctuary-rosy.vercel.app"}/auth/callback?next=/today`,
     },
   });
 

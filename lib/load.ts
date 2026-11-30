@@ -115,7 +115,7 @@ export async function loadYear() {
   const [ci, notes, entries] = await Promise.all([
     supabase.from("check_ins").select("day, mood, context, one_word").gte("day", yearStart).lte("day", today).order("id"),
     supabase.from("day_notes").select("day, picks, starred, line").gte("day", yearStart).lte("day", today),
-    supabase.from("entries").select("day, kind, data").gte("day", yearStart).lte("day", today).order("id"),
+    supabase.from("entries").select("day, kind, data").neq("kind", "ai-split").gte("day", yearStart).lte("day", today).order("id"),
   ]);
   type Acc = { moods: Mood[]; chips: Set<string>; word: string | null; line: string | null; starred: boolean; modules: DayInfo["modules"] };
   const acc = new Map<string, Acc>();
@@ -201,4 +201,16 @@ export async function loadContextLog() {
 export async function isLocked(): Promise<boolean> {
   if (cookies().get("ds_unlock")?.value === "1") return false;
   return (await loadGate()).hasPasscode;
+}
+
+/** The last 30 days of check-ins and finished practices, for the printable summary. */
+export async function loadSummary() {
+  const supabase = createClient();
+  const today = userToday();
+  const from = addDays(today, -29);
+  const [ci, en] = await Promise.all([
+    supabase.from("check_ins").select("day, mood, loudest, context, one_word").gte("day", from).lte("day", today).order("id"),
+    supabase.from("entries").select("kind").neq("kind", "ai-split").gte("day", from).lte("day", today),
+  ]);
+  return { from, today, checkIns: (ci.data ?? []) as any[], entries: (en.data ?? []) as { kind: string }[] };
 }

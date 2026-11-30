@@ -26,7 +26,8 @@ var MODS = {
     ["Task Decomposer", "Turn one goal into small, observable steps — starting with one under two minutes.", "TaskDecomp.dc.html"],
     ["Priority Lens", "When everything feels urgent: sort each task through one lens and get a list of three, never a wall.", "PriorityLens.dc.html"],
     ["Time Container", "One block of focus with a soft start and a soft landing. The container does the holding.", "TimeContainer.dc.html"],
-    ["Focus Setup", "An environment checklist before you start — friction removed before it's needed.", "FocusSetup.dc.html"]
+    ["Focus Setup", "An environment checklist before you start — friction removed before it's needed.", "FocusSetup.dc.html"],
+    ["Body Double", "Work alongside a quiet companion for one block. It checks in gently; drifting is expected.", "BodyDouble.dc.html"]
   ],
   low_mood: [
     ["One Small Action", "One achievable, kind, or connecting action — sized for today, whatever today looks like.", "SmallAction.dc.html"],

@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 
 /** Routes a signed-out visitor is allowed to see. */
-const PUBLIC_ROUTES = ["/", "/login", "/signup", "/auth", "/safety"];
+const PUBLIC_ROUTES = ["/", "/login", "/signup", "/auth", "/safety", "/toolkit", "/help"];
 
 function isPublic(pathname: string) {
   return PUBLIC_ROUTES.some(
@@ -50,6 +50,14 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const { pathname } = request.nextUrl;
+
+  // Signed out and asking for urgent help → the public Safety Gateway, never a login wall.
+  if (!user && pathname === "/today" && request.nextUrl.searchParams.get("urgent") === "1") {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = "/safety";
+    redirectUrl.search = "";
+    return NextResponse.redirect(redirectUrl);
+  }
 
   // Signed out and asking for a private page → send to login.
   if (!user && !isPublic(pathname)) {

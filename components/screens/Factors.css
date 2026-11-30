@@ -1,6 +1,0 @@
-.dc-Factors h1,.dc-Factors h2,.dc-Factors h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
-.dc-Factors p{margin:0}
-.dc-Factors button{font-family:inherit;color:#191323;cursor:pointer}
-.dc-Factors a{color:#6D3FE0}
-.dc-Factors .press{transition:transform .12s ease, box-shadow .12s ease}
-.dc-Factors .press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #191323 !important}

@@ -14,9 +14,9 @@ var OPTS = [
   { key: "unsafe", label: "I don't feel safe right now", color: "#E9DFFD", icon: "M12 3 L19 6 V12 C19 16 16 19 12 21 C8 19 5 16 5 12 V6 Z",
     body: "You deserve a person, not a worksheet. The lines below are staffed by trained humans, free and around the clock." },
   { key: "support", label: "I want to find support near me", color: "#CDF3EA", icon: "M12 21 C12 21 5 14 5 9 A7 7 0 0 1 19 9 C19 14 12 21 12 21 Z M12 11 A2 2 0 1 0 12 7 A2 2 0 1 0 12 11 Z",
-    body: "Nothing urgent — just looking for treatment, harm-reduction services, or someone to talk to. [Links to verified public directories go here.]" },
+    body: "Nothing urgent — just looking for treatment, harm-reduction services, or someone to talk to. Tele-MANAS (14416) can point you to services near you, and our step-by-step guide at /help covers who to see and what to bring." },
   { key: "info", label: "I want reliable information", color: "#DCE7FB", icon: "M3 6 C6 5 9 5 12 7 C15 5 18 5 21 6 V19 C18 18 15 18 12 20 C9 18 6 18 3 19 Z M12 7 V20",
-    body: "We link out to public-health sources rather than writing our own guidance, so what you read is authoritative and current. [Public-health links go here.]" }
+    body: "We don't write our own medical guidance. Your doctor and Tele-MANAS (14416) are the most reliable places to ask, and they can point you to trusted information." }
 ];
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { open: null }; }

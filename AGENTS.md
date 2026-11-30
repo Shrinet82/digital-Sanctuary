@@ -10,7 +10,7 @@ Digital Sanctuary is a web app for people living with **overlapping** mental-hea
 
 ## 2. The prime directives (do not violate)
 
-1. **Deterministic by design.** Every recommendation, every crisis route, comes from a rule you can point to in the code (see §6). There is no model anywhere in this app.
+1. **Deterministic by design.** Every recommendation, every crisis route, comes from a rule you can point to in the code (see §6). The single exception is an optional, labelled "suggest steps" button in Task Decomposer (`app/ai.ts`): it only sees the task text, is off without `ANTHROPIC_API_KEY`, is capped per user per day, and never chats, assesses risk, or touches check-ins. No other model use, ever.
 2. **Tap before type.** The check-in and every "gradual journal" rung are designed so a rung is a complete entry on its own — nobody is forced to write to be understood.
 3. **Never grade a person.** No streaks, scores, percentages, or "you missed N days," anywhere in the UI or the copy.
 4. **Nothing resets.** The Ledger's Year Grid accumulates; a gap is a gap, not a broken chain.

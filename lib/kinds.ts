@@ -10,6 +10,7 @@ export const KIND_TITLES: Record<string, string> = {
   "priority-lens": "Priority Lens",
   "time-container": "Time Container",
   "focus-setup": "Focus Setup",
+  "body-double": "Body Double",
   "one-small-action": "One Small Action",
   "values-to-action": "Values to Action",
   "before-after": "Before / After",
@@ -23,7 +24,6 @@ export const KIND_TITLES: Record<string, string> = {
   "abc-model": "ABC Model",
   "behavioural-experiment": "Behavioural Experiment",
   "opposite-action": "Opposite Action",
-  factors: "Factor logger",
 };
 
 /** One plain-language outcome for a saved entry, from its own before/after numbers when it has them. */
