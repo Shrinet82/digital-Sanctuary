@@ -1,0 +1,9 @@
+.dc-PasscodeLock h1,.dc-PasscodeLock h2,.dc-PasscodeLock h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-PasscodeLock p{margin:0}
+.dc-PasscodeLock button{font-family:inherit;color:#191323;cursor:pointer}
+.dc-PasscodeLock a{color:#6D3FE0}
+.dc-PasscodeLock .key{transition:transform .08s ease, box-shadow .08s ease}
+.dc-PasscodeLock .key:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #191323 !important}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.dc-PasscodeLock .shake{animation:shake .3s ease 2}
+@media (prefers-reduced-motion: reduce){.dc-PasscodeLock .shake{animation:none}}

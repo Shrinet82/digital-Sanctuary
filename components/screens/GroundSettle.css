@@ -1,0 +1,6 @@
+.dc-GroundSettle h1,.dc-GroundSettle h2,.dc-GroundSettle h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-GroundSettle p{margin:0}
+.dc-GroundSettle button{font-family:inherit;color:#191323;cursor:pointer}
+.dc-GroundSettle a{color:#6D3FE0}
+.dc-GroundSettle .breath{transition-property:transform;transition-timing-function:ease-in-out}
+@media (prefers-reduced-motion: reduce){.dc-GroundSettle .breath{transition:none !important}}

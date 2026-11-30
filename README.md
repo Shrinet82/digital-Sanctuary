@@ -14,7 +14,7 @@ Digital Sanctuary does three things:
 2. **Remembers your days without asking much of you** — the check-in *is* the day's log entry, tap-first, no separate tracker to maintain.
 3. **Shows you your own patterns** — what actually helps *you*, learned from what you did, not guessed at.
 
-Nothing in it grades you. Nothing resets. Nothing guesses — every recommendation traces to a rule you can read in [`lib/recommend.ts`](./lib/recommend.ts).
+Nothing in it grades you. Nothing resets. Nothing guesses — every recommendation traces to a rule you can read in [`components/screens/Main.tsx`](./components/screens/Main.tsx).
 
 **This is education and skills-practice, not diagnosis or treatment.** Crisis routing is deterministic, always visible, and never decided by a model — because there is no model. See §13 and §17 of the redesign doc for the full determinism and evidence policy.
 
@@ -22,8 +22,23 @@ Nothing in it grades you. Nothing resets. Nothing guesses — every recommendati
 
 ## What's actually built right now
 
+The UI was rebuilt from the **UI v2 design canvas** (41 mobile screens; the laptop layout is the same screens with a left rail), and the backend was rebuilt from scratch to serve exactly those screens.
+
 | Area | Status |
 |---|---|
+| Landing, email/password sign-in and sign-up (the original login pages were kept) | ✅ |
+| Today + tap-first check-in (bean → loudest → context → want → one next step) | ✅ saves on the first tap, updates as you go |
+| "Add more to today" (picks, highlight, one line) | ✅ (the photo slot is in the design but has no storage behind it) |
+| Ledger (month + year grid, day sheet, back-fill) and Patterns (mood flow, weekday shape, what shows up) | ✅ computed from your real check-ins |
+| Toolkit: every screen in the design (Right now, Can't start, Low mood, Racing thoughts, Substance use, four worksheets) | ✅ each saves its result as one entry |
+| Safety Net builder + the "Help now" sheet + public Safety Gateway with the verified directory | ✅ |
+| The 14-day Path, passcode lock (server-verified), Vault consent, Factors, export, delete, sign out | ✅ |
+| AI, of any kind | ❌ none |
+| Hindi, offline mode | ❌ out of scope (redesign doc §18) |
+
+---
+
+---|
 | Auth (email/password) | ✅ built |
 | Tap-first check-in (bean → loudest → context → want) | ✅ built |
 | The Ledger — Year Grid, day view, full journal ladder (rungs 0-5) | ✅ built |
@@ -51,7 +66,7 @@ If you're reading the code and something looks unfinished or half-wired, check t
 |-------|--------|
 | Frontend | **Next.js 14** (App Router) + **TypeScript** + **Tailwind CSS** |
 | Backend | **Supabase** — Auth, Postgres, Row-Level Security |
-| Tests | **Vitest** — unit tests over the deterministic core (recommender, Ledger, Patterns, seeded content selection) |
+| Tests | **Vitest** — unit tests over the pure date/mood/route helpers |
 | CI | **GitHub Actions** — typecheck, test, build on every push/PR to `main` |
 | Hosting | Vercel (auto-deploy on push to `main`) |
 
@@ -73,7 +88,7 @@ npm test            # vitest run
 npm run build       # production build
 ```
 
-Database schema lives in [`supabase/migrations/`](./supabase/migrations/), applied in order. `content/worksheets/*.json` holds the worksheet templates — dropping a new one in is enough to register it, no code change needed.
+Database schema lives in [`supabase/migrations/`](./supabase/migrations/), applied in order (`20261130000000_init.sql` is the clean rebuild; earlier history was discarded). Screens live in [`components/screens/`](./components/screens/) and mirror the design canvas one-to-one; `app/actions.ts` holds every write, `lib/load.ts` every read.
 
 ---
 

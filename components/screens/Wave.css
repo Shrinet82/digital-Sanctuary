@@ -1,0 +1,8 @@
+.dc-Wave h1,.dc-Wave h2,.dc-Wave h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-Wave p{margin:0}
+.dc-Wave button{font-family:inherit;color:#191323;cursor:pointer}
+.dc-Wave a{color:#3D63B8}
+.dc-Wave a:hover{color:#191323}
+@keyframes swell{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.dc-Wave .swell{animation:swell 5s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.dc-Wave .swell{animation:none}}

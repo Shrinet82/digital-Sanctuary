@@ -1,0 +1,8 @@
+.dc-Main h1,.dc-Main h2,.dc-Main h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-Main p{margin:0}
+.dc-Main button{font-family:inherit;color:#191323}
+.dc-Main .press{transition:transform .12s ease, box-shadow .12s ease;cursor:pointer}
+.dc-Main .press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #191323 !important}
+.dc-Main .scroll::-webkit-scrollbar{display:none}
+.dc-Main a{color:#6D3FE0}
+.dc-Main a:hover{color:#191323}

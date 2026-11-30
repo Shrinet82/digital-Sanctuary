@@ -1,0 +1,7 @@
+.dc-TaskDecomp h1,.dc-TaskDecomp h2,.dc-TaskDecomp h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-TaskDecomp p{margin:0}
+.dc-TaskDecomp button,.dc-TaskDecomp input{font-family:inherit;color:#191323}
+.dc-TaskDecomp button{cursor:pointer}
+.dc-TaskDecomp a{color:#6D3FE0}
+.dc-TaskDecomp .press{transition:transform .12s ease, box-shadow .12s ease}
+.dc-TaskDecomp .press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #191323 !important}

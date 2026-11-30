@@ -1,0 +1,9 @@
+.dc-MooringLines h1,.dc-MooringLines h2,.dc-MooringLines h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-MooringLines p{margin:0}
+.dc-MooringLines button{font-family:inherit;color:#191323;cursor:pointer}
+.dc-MooringLines a{color:#6D3FE0}
+.dc-MooringLines .press{transition:transform .12s ease, box-shadow .12s ease}
+.dc-MooringLines .press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #191323 !important}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.dc-MooringLines .bob{animation:bob 4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.dc-MooringLines .bob{animation:none}}

@@ -1,0 +1,6 @@
+.dc-FiveSenses h1,.dc-FiveSenses h2,.dc-FiveSenses h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-FiveSenses p{margin:0}
+.dc-FiveSenses button{font-family:inherit;color:#191323;cursor:pointer}
+.dc-FiveSenses a{color:#6D3FE0}
+.dc-FiveSenses .tap{transition:transform .12s ease}
+.dc-FiveSenses .tap:active{transform:scale(0.92)}

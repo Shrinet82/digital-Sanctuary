@@ -1,0 +1,5 @@
+.dc-BodySettle h1,.dc-BodySettle h2,.dc-BodySettle h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-BodySettle p{margin:0}
+.dc-BodySettle button{font-family:inherit;color:#191323;cursor:pointer}
+.dc-BodySettle a{color:#6D3FE0}
+.dc-BodySettle .part{transition:fill .4s ease}

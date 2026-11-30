@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { TzCookie } from "@/components/TzCookie";
 
 export const metadata: Metadata = {
   title: "Digital Sanctuary",
@@ -26,7 +27,10 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <TzCookie />
+        {children}
+      </body>
     </html>
   );
 }

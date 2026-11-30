@@ -1,0 +1,6 @@
+.dc-ValuesAction h1,.dc-ValuesAction h2,.dc-ValuesAction h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-ValuesAction p{margin:0}
+.dc-ValuesAction button{font-family:inherit;color:#191323;cursor:pointer}
+.dc-ValuesAction a{color:#6D3FE0}
+.dc-ValuesAction .press{transition:transform .12s ease, box-shadow .12s ease}
+.dc-ValuesAction .press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #191323 !important}

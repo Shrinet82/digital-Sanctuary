@@ -1,0 +1,10 @@
+.dc-Patterns h1,.dc-Patterns h2,.dc-Patterns h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-Patterns p{margin:0}
+.dc-Patterns button{font-family:inherit;color:#191323;cursor:pointer}
+.dc-Patterns .press{transition:transform .12s ease, box-shadow .12s ease}
+.dc-Patterns .press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #191323 !important}
+.dc-Patterns .pt{transition:transform .12s ease;cursor:pointer;background:none;border:0;padding:0}
+.dc-Patterns .pt:hover{transform:scale(1.25)}
+.dc-Patterns .scroll::-webkit-scrollbar{display:none}
+.dc-Patterns a{color:#6D3FE0}
+.dc-Patterns a:hover{color:#191323}

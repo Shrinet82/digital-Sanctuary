@@ -1,0 +1,7 @@
+.dc-CoolStorm h1,.dc-CoolStorm h2,.dc-CoolStorm h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-CoolStorm p{margin:0}
+.dc-CoolStorm button{font-family:inherit;color:#191323;cursor:pointer}
+.dc-CoolStorm a{color:#6D3FE0}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.dc-CoolStorm .drift{animation:drift 6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.dc-CoolStorm .drift{animation:none}}

@@ -1,0 +1,9 @@
+.dc-Records h1,.dc-Records h2,.dc-Records h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-Records p{margin:0}
+.dc-Records button{font-family:inherit;color:#191323;cursor:pointer}
+.dc-Records input{font-family:inherit}
+.dc-Records .press{transition:transform .12s ease, box-shadow .12s ease}
+.dc-Records .press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #191323 !important}
+.dc-Records .scroll::-webkit-scrollbar{display:none}
+.dc-Records a{color:#6D3FE0}
+.dc-Records a:hover{color:#191323}

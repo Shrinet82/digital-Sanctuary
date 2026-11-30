@@ -1,0 +1,12 @@
+.dc-Ledger h1,.dc-Ledger h2,.dc-Ledger h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-Ledger p{margin:0}
+.dc-Ledger button{font-family:inherit;color:#191323}
+.dc-Ledger .press{transition:transform .12s ease, box-shadow .12s ease;cursor:pointer}
+.dc-Ledger .press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #191323 !important}
+.dc-Ledger .day{cursor:pointer;transition:transform .12s ease}
+.dc-Ledger .day:hover{transform:translateY(-2px)}
+.dc-Ledger .day:active{transform:scale(0.94)}
+.dc-Ledger .cell{cursor:pointer;padding:0}
+.dc-Ledger .scroll::-webkit-scrollbar{display:none}
+.dc-Ledger a{color:#6D3FE0}
+.dc-Ledger a:hover{color:#191323}

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AuthForm } from "@/components/AuthForm";
-import { UrgentHelpButton } from "@/components/UrgentHelpButton";
 
 export const metadata = { title: "Create an account · Digital Sanctuary" };
 
@@ -15,7 +14,7 @@ export default function SignUpPage() {
           Digital Sanctuary
         </Link>
         <div className="flex-1" />
-        <UrgentHelpButton />
+        <Link href="/safety" className="font-bold underline">Need urgent help?</Link>
       </header>
 
       <section className="py-8">

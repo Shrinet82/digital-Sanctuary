@@ -63,19 +63,29 @@ official source whenever you have them, and they can be added the same way.
 
 | Thing | Value |
 |-------|-------|
-| Live app | https://digital-sanctuary-black.vercel.app |
+| Live app | https://digital-sanctuary-rosy.vercel.app |
 | GitHub | `Shrinet82/digital-Sanctuary` (`main`) |
 | Supabase account | `Supabase 2` |
 | Supabase org | `Mad82-ops's Org` (`askjtjjacprsiylfzwwf`) |
 | Supabase project | `digital-sanctuary` — ref `lpsyncvegwcycgmgxiui`, region `ap-south-1` (Mumbai) |
 | Project API URL | `https://lpsyncvegwcycgmgxiui.supabase.co` |
 
+> ℹ️ **2026-11-30:** the project was paused for a while (the URL did not resolve and sign-in failed
+> on the live site); it is `ACTIVE_HEALTHY` again. Free-tier projects pause after inactivity — restore
+> from the dashboard if it happens again. The old `-black` Vercel URL no longer exists; use `-rosy`.
+>
+> **Backend v3 (2026-11-30):** the whole `public` schema was dropped and rebuilt from
+> `supabase/migrations/20261130000000_init.sql` (+ `…01_backfill_profiles.sql`) to serve the UI v2
+> design. Auth users were kept. The old 17-migration history was discarded, not replayed. The old
+> tables held one test check-in, one journal entry and four practice sessions; nothing else.
+> Free plan = no backups, so use **You → Download everything** for a copy of your own data.
+
 ---
 
 ## Phase 0 — Foundations ✅
 
 - [x] ✅ **Connect the repo to Vercel.** Done — live at
-      https://digital-sanctuary-black.vercel.app (auto-deploys on push to `main`).
+      https://digital-sanctuary-rosy.vercel.app (auto-deploys on push to `main`).
 
 ## Phase 1 — Database + Email Auth
 
@@ -113,7 +123,7 @@ Turn it back on before any real launch (or wire a proper email provider).
 ### ⏳ 3. Set the Site URL for auth redirects
 
 Supabase → **Authentication → URL Configuration** → set
-**Site URL** to `https://digital-sanctuary-black.vercel.app`
+**Site URL** to `https://digital-sanctuary-rosy.vercel.app`
 (add `http://localhost:3000` under Redirect URLs for local dev).
 
 ## Phase 3 — Worksheet Engine ✅

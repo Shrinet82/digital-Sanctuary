@@ -1,0 +1,41 @@
+/* eslint-disable */
+// @ts-nocheck
+// Generated from the Digital Sanctuary design canvas (SafetyNetBuild.dc.html). Edit the logic below; the markup mirrors the design.
+"use client";
+import { Fragment as __F } from "react";
+import { DCLogic, A as __A, S as __S } from "./dc";
+import "./SafetyNetBuild.css";
+import { saveSafetyNet } from "@/app/actions";
+
+class Component extends DCLogic {
+  constructor(props) { super(props); var D = props.data || {};
+    this.state = { signs: D.signs || "", worked: D.worked || "", people: (D.people && D.people.length) ? D.people : [{ name: "", contact: "" }], saved: false }; }
+  renderVals() {
+    var s = this.state, self = this;
+    var upd = function (i, patch) { var p = s.people.map(function (x, j) { return j === i ? Object.assign({}, x, patch) : x; }); self.setState({ people: p, saved: false }); };
+    return {
+      people: s.people.map(function (p, i) { return { i: String(i), name: p.name, contact: p.contact,
+        onName: function (e) { upd(i, { name: e.target.value }); }, onContact: function (e) { upd(i, { contact: e.target.value }); },
+        remove: function () { self.setState({ people: s.people.filter(function (x, j) { return j !== i; }) }); } }; }),
+      add: function () { self.setState({ people: s.people.concat([{ name: "", contact: "" }]) }); },
+      signs: s.signs, worked: s.worked,
+      onSigns: function (e) { self.setState({ signs: e.target.value, saved: false }); },
+      onWorked: function (e) { self.setState({ worked: e.target.value, saved: false }); },
+      save: function () {
+        var lines = function (t) { return String(t || "").split("\n").map(function (x) { return x.trim(); }).filter(Boolean); };
+        saveSafetyNet({ signs: lines(s.signs), worked: lines(s.worked), people: s.people });
+        self.setState({ saved: true });
+      },
+      saveLabel: s.saved ? "Saved. It'll show up whenever you tap “Help now”." : "Save my Safety Net",
+      saveStyle: "min-height:56px;padding:0 14px;border:2.5px solid #191323;border-radius:14px;box-shadow:3px 3px 0 #191323;font-weight:700;font-size:15.5px;background:" + (s.saved ? "#CDF3EA" : "#8B5CF6") + ";color:" + (s.saved ? "#191323" : "#FFFDF8") + ";"
+    };
+  }
+}
+
+Component.template = function (v) {
+  return (
+    <div style={{"width":"390px","height":"844px","position":"relative","overflow":"hidden","display":"flex","flexDirection":"column","backgroundColor":"#FBF2E4","backgroundImage":"radial-gradient(rgba(25,19,35,0.05) 1.3px, transparent 1.3px)","backgroundSize":"26px 26px","fontFamily":"'Space Grotesk',system-ui,sans-serif","color":"#191323"}} className="dc-SafetyNetBuild ds-root"><header style={{"height":"64px","flexShrink":"0","display":"flex","alignItems":"center","gap":"10px","padding":"0 20px"}}><__A href="You.dc.html" aria-label="Back" style={{"width":"44px","height":"44px","border":"2.5px solid #191323","borderRadius":"14px","background":"#FFFDF8","boxShadow":"3px 3px 0 #191323","display":"grid","placeItems":"center"}}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#191323" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg></__A><div style={{"flex":"1","textAlign":"center","fontFamily":"'Bricolage Grotesque',sans-serif","fontWeight":"800","fontSize":"17px"}}>Your Safety Net</div><div style={{"width":"44px"}}></div></header><main style={{"flex":"1","overflowY":"auto","padding":"8px 20px 28px","display":"flex","flexDirection":"column","gap":"14px"}}><div><span style={{"display":"inline-block","fontSize":"12px","fontWeight":"700","padding":"4px 11px","border":"2px solid #191323","borderRadius":"999px","background":"#E9DFFD","boxShadow":"2px 2px 0 #191323","transform":"rotate(-1.5deg)"}}>the calm you</span><h1 style={{"fontSize":"32px","marginTop":"10px"}}>Writing to the one in trouble.</h1><p style={{"fontSize":"14.5px","color":"#4A4159","marginTop":"6px"}}>{"Every part is optional. It shows up whenever you tap \"Help now\"."}</p></div><section style={{"background":"#FFFDF8","border":"2.5px solid #191323","borderRadius":"22px","boxShadow":"3px 3px 0 #191323","padding":"16px","display":"flex","flexDirection":"column","gap":"8px"}}><label htmlFor="signs" style={{"fontFamily":"'Bricolage Grotesque',sans-serif","fontWeight":"800","fontSize":"19px"}}>What does it look like when I'm heading downhill?</label><p style={{"fontSize":"13.5px","color":"#4A4159"}}>In your own words — the tells only you'd notice.</p><textarea value={v.signs ?? ""} onChange={v.onSigns}  id="signs" rows="3" placeholder="Stop replying to messages. Sleep goes. Skip meals." style={{"border":"2.5px solid #191323","borderRadius":"14px","padding":"12px","fontSize":"15px","lineHeight":"1.45","background":"#F5EBDD","resize":"none","outline":"none"}}></textarea></section><section style={{"background":"#CDF3EA","border":"2.5px solid #191323","borderRadius":"22px","boxShadow":"3px 3px 0 #191323","padding":"16px","display":"flex","flexDirection":"column","gap":"8px"}}><label htmlFor="worked" style={{"fontFamily":"'Bricolage Grotesque',sans-serif","fontWeight":"800","fontSize":"19px"}}>Things that have worked</label><p style={{"fontSize":"13.5px","color":"#4A4159"}}>Not what should work — what actually has, before.</p><textarea value={v.worked ?? ""} onChange={v.onWorked}  id="worked" rows="3" placeholder="Walk to the shop. Call Ankit." style={{"border":"2.5px solid #191323","borderRadius":"14px","padding":"12px","fontSize":"15px","lineHeight":"1.45","background":"#FFFDF8","resize":"none","outline":"none"}}></textarea></section><section style={{"background":"#FFFDF8","border":"2.5px solid #191323","borderRadius":"22px","boxShadow":"3px 3px 0 #191323","padding":"16px","display":"flex","flexDirection":"column","gap":"10px"}}><h3 style={{"fontSize":"19px"}}>People</h3><p style={{"fontSize":"13.5px","color":"#4A4159"}}>Name and number. One tap to call, when it's shown to you later.</p>{(v.people || []).map((p, $index) => (<__F key={$index}><div style={{"display":"flex","gap":"8px","alignItems":"center"}}><label htmlFor={`n${p.i}`} style={{"position":"absolute","width":"1px","height":"1px","overflow":"hidden"}}>Name</label><input id={`n${p.i}`} value={(p.name) ?? ""} onChange={p.onName} placeholder="Name" style={{"flex":"1","minWidth":"0","height":"48px","border":"2.5px solid #191323","borderRadius":"12px","padding":"0 12px","fontSize":"15px","background":"#F5EBDD","outline":"none"}} /><label htmlFor={`c${p.i}`} style={{"position":"absolute","width":"1px","height":"1px","overflow":"hidden"}}>Phone number</label><input id={`c${p.i}`} value={(p.contact) ?? ""} onChange={p.onContact} placeholder="Phone number" inputMode="tel" style={{"flex":"1.1","minWidth":"0","height":"48px","border":"2.5px solid #191323","borderRadius":"12px","padding":"0 12px","fontSize":"15px","background":"#F5EBDD","outline":"none"}} /><button onClick={p.remove} aria-label="Remove" style={{"width":"44px","height":"44px","flexShrink":"0","border":"2px solid #191323","borderRadius":"12px","background":"#FFFDF8","display":"grid","placeItems":"center"}}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#191323" strokeWidth="2.8" strokeLinecap="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg></button></div></__F>))}<button onClick={v.add} style={{"minHeight":"46px","border":"2.5px dashed #191323","borderRadius":"14px","background":"transparent","fontWeight":"700","fontSize":"14.5px"}}>+ Add someone</button></section><section style={{"background":"#E9DFFD","border":"2.5px solid #191323","borderRadius":"22px","boxShadow":"3px 3px 0 #191323","padding":"16px","display":"flex","flexDirection":"column","gap":"8px"}}><h3 style={{"fontSize":"19px"}}>Lines</h3><p style={{"fontSize":"13.5px","color":"#4A4159"}}>Verified services, filled in for you. You don't need to do anything here.</p><p style={{"fontSize":"14.5px","fontWeight":"700"}}>Tele-MANAS · 14416</p><p style={{"fontSize":"14.5px","fontWeight":"700"}}>KIRAN · 1800-599-0019</p><p style={{"fontSize":"14.5px","fontWeight":"700"}}>Emergency · 112</p></section><button className="press" onClick={v.save} style={__S(v.saveStyle)}>{v.saveLabel}</button></main></div>
+  );
+};
+
+export default Component;

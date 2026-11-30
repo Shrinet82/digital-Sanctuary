@@ -1,0 +1,7 @@
+.dc-WsABC h1,.dc-WsABC h2,.dc-WsABC h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-WsABC p{margin:0}
+.dc-WsABC button,.dc-WsABC input,.dc-WsABC textarea{font-family:inherit;color:#191323}
+.dc-WsABC button{cursor:pointer}
+.dc-WsABC a{color:#6D3FE0}
+.dc-WsABC .press{transition:transform .12s ease, box-shadow .12s ease}
+.dc-WsABC .press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #191323 !important}

@@ -1,0 +1,7 @@
+.dc-WsOpposite h1,.dc-WsOpposite h2,.dc-WsOpposite h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-WsOpposite p{margin:0}
+.dc-WsOpposite button,.dc-WsOpposite input,.dc-WsOpposite textarea{font-family:inherit;color:#191323}
+.dc-WsOpposite button{cursor:pointer}
+.dc-WsOpposite a{color:#6D3FE0}
+.dc-WsOpposite .press{transition:transform .12s ease, box-shadow .12s ease}
+.dc-WsOpposite .press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #191323 !important}

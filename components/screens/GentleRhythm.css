@@ -1,0 +1,6 @@
+.dc-GentleRhythm h1,.dc-GentleRhythm h2,.dc-GentleRhythm h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-GentleRhythm p{margin:0}
+.dc-GentleRhythm button{font-family:inherit;color:#191323;cursor:pointer}
+.dc-GentleRhythm a{color:#6D3FE0}
+.dc-GentleRhythm .press{transition:transform .12s ease, box-shadow .12s ease}
+.dc-GentleRhythm .press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #191323 !important}

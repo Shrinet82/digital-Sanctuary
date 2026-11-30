@@ -1,0 +1,9 @@
+.dc-Landing h1,.dc-Landing h2,.dc-Landing h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin:0}
+.dc-Landing p{margin:0}
+.dc-Landing a{color:#6D3FE0}
+.dc-Landing .press{transition:transform .12s ease, box-shadow .12s ease}
+.dc-Landing .press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #191323 !important}
+.dc-Landing .scroll::-webkit-scrollbar{display:none}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.dc-Landing .hop{animation:hop 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.dc-Landing .hop{animation:none}}

@@ -30,7 +30,7 @@ export async function signIn(
   }
 
   revalidatePath("/", "layout");
-  redirect("/dashboard");
+  redirect("/today");
 }
 
 export async function signUp(
@@ -68,7 +68,7 @@ export async function signUp(
   }
 
   revalidatePath("/", "layout");
-  redirect("/dashboard");
+  redirect("/today");
 }
 
 export async function signOut() {

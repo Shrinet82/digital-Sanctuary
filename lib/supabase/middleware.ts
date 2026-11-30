@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 
 /** Routes a signed-out visitor is allowed to see. */
-const PUBLIC_ROUTES = ["/", "/login", "/signup", "/auth"];
+const PUBLIC_ROUTES = ["/", "/login", "/signup", "/auth", "/safety"];
 
 function isPublic(pathname: string) {
   return PUBLIC_ROUTES.some(
@@ -62,7 +62,7 @@ export async function updateSession(request: NextRequest) {
   // Signed in but sitting on an auth page → send to the dashboard.
   if (user && (pathname === "/login" || pathname === "/signup")) {
     const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/dashboard";
+    redirectUrl.pathname = "/today";
     redirectUrl.search = "";
     return NextResponse.redirect(redirectUrl);
   }
